@@ -147,7 +147,6 @@ func setConditions(generation int64, existingConditions []metav1.Condition, cond
 				Type:               k,
 				Status:             kstatus.InvertStatus(cond.Status),
 				ObservedGeneration: generation,
-				LastTransitionTime: metav1.Now(),
 				Reason:             cond.Error.Reason,
 				Message:            cond.Error.Message,
 			})
@@ -160,7 +159,6 @@ func setConditions(generation int64, existingConditions []metav1.Condition, cond
 				Type:               k,
 				Status:             status,
 				ObservedGeneration: generation,
-				LastTransitionTime: metav1.Now(),
 				Reason:             cond.Reason,
 				Message:            cond.Message,
 			})
